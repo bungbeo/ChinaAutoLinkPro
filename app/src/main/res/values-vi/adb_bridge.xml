@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adb_title">Cầu nối ADB (không cần app Shizuku)</string>
+    <string name="adb_intro">Ghép đôi một lần với Gỡ lỗi không dây của điện thoại để mở ứng dụng thường trên màn hình xe. Trong Tùy chọn nhà phát triển, bật Gỡ lỗi không dây, chọn \"Ghép nối thiết bị bằng mã ghép nối\", rồi nhập cổng và mã hiển thị ở đó. Sau đó bấm Kết nối với cổng ở màn hình Gỡ lỗi không dây (để trống để app tự dò).</string>
+    <string name="adb_status_not_paired">Chưa ghép đôi.</string>
+    <string name="adb_status_paired">Đã ghép đôi, chưa kết nối.</string>
+    <string name="adb_status_connected">Cầu nối đang chạy.</string>
+    <string name="adb_host_label">Địa chỉ (mặc định 127.0.0.1)</string>
+    <string name="adb_pair_port_label">Cổng ghép đôi</string>
+    <string name="adb_code_label">Mã ghép đôi (6 số)</string>
+    <string name="adb_pair_button">Ghép đôi</string>
+    <string name="adb_connect_port_label">Cổng kết nối (để trống để tự dò)</string>
+    <string name="adb_connect_button">Kết nối</string>
+    <string name="adb_working">Đang xử lý…</string>
+    <string name="adb_pair_ok">Ghép đôi thành công.</string>
+    <string name="adb_pair_failed">Ghép đôi lỗi: %1$s</string>
+    <string name="adb_connect_ok">Đã kết nối.</string>
+    <string name="adb_connect_failed">Kết nối lỗi: %1$s</string>
+</resources>

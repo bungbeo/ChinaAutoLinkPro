@@ -312,6 +312,7 @@ private fun Home() {
                         Page.HOME_ACTIONS -> item { HomeActionsSettings() }
                         Page.ADVANCED -> {
                             item { RootCard(settings) }
+                            item { AdbBridgeCard() }
                             item { HeadUnitServerSettings(settings) }
                             item { CertificatesCard(certs, state) }
                             item { VehicleOverridesCard() }

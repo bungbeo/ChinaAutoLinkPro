@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adb_title">ADB bridge (no Shizuku app)</string>
+    <string name="adb_intro">Pair once with the phone\'s Wireless debugging so phone apps can open on the car screen. In Developer options turn on Wireless debugging, choose \"Pair device with pairing code\", then type the port and code shown there. Afterwards connect with the port on the Wireless debugging screen (leave empty to discover it).</string>
+    <string name="adb_status_not_paired">Not paired yet.</string>
+    <string name="adb_status_paired">Paired, not connected.</string>
+    <string name="adb_status_connected">The bridge is running.</string>
+    <string name="adb_host_label">Address (default 127.0.0.1)</string>
+    <string name="adb_pair_port_label">Pairing port</string>
+    <string name="adb_code_label">Pairing code (6 digits)</string>
+    <string name="adb_pair_button">Pair</string>
+    <string name="adb_connect_port_label">Connect port (empty to discover)</string>
+    <string name="adb_connect_button">Connect</string>
+    <string name="adb_working">Working…</string>
+    <string name="adb_pair_ok">Paired.</string>
+    <string name="adb_pair_failed">Pairing failed: %1$s</string>
+    <string name="adb_connect_ok">Connected.</string>
+    <string name="adb_connect_failed">Connection failed: %1$s</string>
+</resources>

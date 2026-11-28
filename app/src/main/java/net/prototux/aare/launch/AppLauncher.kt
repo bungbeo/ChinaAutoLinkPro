@@ -8,6 +8,7 @@ import android.os.IBinder
 import android.util.Log
 import android.view.Surface
 import net.prototux.aare.BuildConfig
+import net.prototux.aare.adb.AdbBridge
 import net.prototux.aare.audio.CaptureMethods
 import net.prototux.aare.root.RootHandover
 import rikka.shizuku.Shizuku
@@ -47,6 +48,7 @@ class AppLauncher(private val context: Context, key: String = "launch") {
     /** Connects via Shizuku if available, else root. Blocks up to a few seconds; false if neither works. */
     fun connect(): Boolean {
         if (CaptureMethods.shizukuAvailable()) return connectShizuku()
+        if (AdbBridge.ensureConnected(context)) return connectAdb()
         return connectRoot()
     }
 
@@ -58,6 +60,17 @@ class AppLauncher(private val context: Context, key: String = "launch") {
 
     private fun connectRoot(): Boolean {
         val helper = RootHandover.start(context, LaunchMain::class.java.name, LaunchMain.ACTION_HOST, listOf(context.packageName)) ?: return false
+        rootHelper = helper
+        host = ILaunchHost.Stub.asInterface(helper.binder)
+        return true
+    }
+
+    /** The same helper as the root path, started as the shell user through AARE's own ADB bridge. */
+    private fun connectAdb(): Boolean {
+        val helper = RootHandover.start(
+            context, LaunchMain::class.java.name, LaunchMain.ACTION_HOST, listOf(context.packageName),
+            spawner = { cmd -> AdbBridge.spawn(context, cmd) },
+        ) ?: return false
         rootHelper = helper
         host = ILaunchHost.Stub.asInterface(helper.binder)
         return true
@@ -106,6 +119,6 @@ class AppLauncher(private val context: Context, key: String = "launch") {
         internal fun helperName(key: String) = key.map { if (it.isLetterOrDigit()) it else '_' }.joinToString("")
         /** Whether a privileged backend (Shizuku or allowed root) is available to run the launcher. */
         fun available(context: Context): Boolean =
-            CaptureMethods.shizukuAvailable() || CaptureMethods.rootAvailable(context)
+            CaptureMethods.shizukuAvailable() || AdbBridge.paired(context) || CaptureMethods.rootAvailable(context)
     }
 }

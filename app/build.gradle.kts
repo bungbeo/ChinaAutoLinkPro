@@ -100,6 +100,9 @@ dependencies {
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
     implementation(libs.hiddenapibypass)
+    implementation(libs.libadb)
+    implementation(libs.sun.security.android)
+    implementation(libs.conscrypt.android)
     testImplementation(libs.junit)
     // vehicles.json is parsed with the platform's org.json, which unit tests only see as a stub.
     testImplementation(libs.org.json)

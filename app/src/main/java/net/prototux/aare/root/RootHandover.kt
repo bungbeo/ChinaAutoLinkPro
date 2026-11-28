@@ -56,7 +56,10 @@ object RootHandover {
      * its binder, sent as [action]. Null if su refused, the helper failed, or nothing came in time.
      * Blocks: call it off the main thread.
      */
-    fun start(context: Context, mainClass: String, action: String, args: List<String>, timeoutS: Long = 8): Helper? {
+    fun start(
+        context: Context, mainClass: String, action: String, args: List<String>, timeoutS: Long = 8,
+        spawner: ((String) -> Process?)? = null,
+    ): Helper? {
         val token = newToken()
         val binder = AtomicReference<IBinder?>()
         val got = CountDownLatch(1)
@@ -77,8 +80,9 @@ object RootHandover {
         try {
             val apk = context.applicationInfo.sourceDir
             val cmd = "CLASSPATH='$apk' app_process / $mainClass ${args.joinToString(" ")}"
-            val p = runCatching { ProcessBuilder("su", "-c", cmd).start() }
-                .onFailure { Log.w(TAG, "su launch failed", it) }.getOrNull() ?: return null
+            // [spawner] runs the same command some other way (the ADB bridge, as the shell user).
+            val p = (if (spawner != null) spawner(cmd) else runCatching { ProcessBuilder("su", "-c", cmd).start() }
+                .onFailure { Log.w(TAG, "su launch failed", it) }.getOrNull()) ?: return null
             // Drain stderr so a chatty app_process can't fill its pipe and stall the helper.
             Thread { runCatching { p.errorStream.bufferedReader().forEachLine { if (BuildConfig.DEBUG) Log.d(TAG, "su: $it") } } }
                 .apply { isDaemon = true }.start()
